@@ -1,0 +1,62 @@
+<div class="container mt-4">
+  <h2>Add Food</h2>
+
+  <form [formGroup]="foodForm" (ngSubmit)="onSubmit()">
+    <!-- Name -->
+    <div class="mb-3">
+      <label for="name" class="form-label">Food Name</label>
+      <input id="name" type="text" class="form-control" formControlName="name" placeholder="Enter food name" />
+      <div *ngIf="foodForm.get('name')?.touched && foodForm.get('name')?.invalid" class="text-danger">
+        Name is required.
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea id="description" class="form-control" formControlName="description" placeholder="Enter description"></textarea>
+    </div>
+
+    <!-- Category -->
+    <div class="mb-3">
+      <label for="category" class="form-label">Category</label>
+      <select id="category" class="form-select" formControlName="category">
+        <option value="">-- Select Category --</option>
+        <option value="snacks">Snacks</option>
+        <option value="meals">Meals</option>
+        <option value="beverages">Beverages</option>
+        <option value="desserts">Desserts</option>
+      </select>
+    </div>
+
+    <!-- Price -->
+    <div class="mb-3">
+      <label for="price" class="form-label">Price</label>
+      <input id="price" type="number" class="form-control" formControlName="price" placeholder="Enter price" />
+      <div *ngIf="foodForm.get('price')?.touched && foodForm.get('price')?.invalid" class="text-danger">
+        Price is required.
+      </div>
+    </div>
+
+    <!-- Available -->
+    <div class="mb-3 form-check">
+      <input id="available" type="checkbox" class="form-check-input" formControlName="available" />
+      <label class="form-check-label" for="available">Available</label>
+    </div>
+
+    <!-- Image -->
+    <div class="mb-3">
+      <label for="image" class="form-label">Food Image</label>
+      <input type="file" id="image" class="form-control" (change)="onImageSelected($event)" />
+      <div *ngIf="previewUrl" class="mt-3">
+        <img [src]="previewUrl" alt="Preview" class="img-thumbnail" style="max-width: 200px;" />
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary">Add Food</button>
+    <button type="button" class="btn btn-secondary  ms-2 " (click)="goBack()">
+  Back
+</button>
+  </form>
+</div>

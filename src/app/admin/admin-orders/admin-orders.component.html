@@ -1,0 +1,121 @@
+<div class="container mt-5">
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">🧾 All Customer Orders</h2>
+    <button class="btn btn-outline-secondary" (click)="goBack()">← Back</button>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered text-center align-middle">
+      <thead class="table-success">
+        <tr>
+          <th>ID</th>
+          <th>Order Date</th>
+          <th>Customer Username</th>
+          <th>Delivery Details</th>
+          <th>Ordered Products</th>
+          <th>Total</th>
+          <th>Payment</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let order of orders">
+          <!-- Order ID -->
+          <td>{{ order.id }}</td>
+
+          <!-- Order Date -->
+          <td>{{ order.created_at | date:'medium' }}</td>
+
+          <!-- Customer Username -->
+          <td>{{ order.customer_name || '—' }}</td>
+
+          <!-- Delivery Details -->
+          <td class="text-start">
+            <strong>Name:</strong> {{ order.name }} <br>
+            <strong>Email:</strong> {{ order.email }} <br>
+            <strong>Phone:</strong> {{ order.phone }} <br>
+            <strong>Address:</strong> {{ order.address }} <br>
+            <strong>City:</strong> {{ order.city }} <br>
+            <strong>Pincode:</strong> {{ order.pincode }}
+          </td>
+
+          <!-- Ordered Products (Mini Table) -->
+          <td class="text-start">
+            <div *ngIf="order.items?.length; else noItems">
+              <table class="table table-sm table-bordered mb-0">
+                <thead class="table-light text-center">
+                  <tr>
+                    <th>Product ID</th>
+                    <th>Product Name</th>
+                    <th>Quantity</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of order.items">
+                    <td>{{ item.food_item }}</td>
+                    <td>{{ item.food_item_name }}</td>
+                    <td>{{ item.quantity }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <ng-template #noItems>
+              <em class="text-muted">No products found</em>
+            </ng-template>
+          </td>
+
+          <!-- Total -->
+          <td>₹{{ order.total_price }}</td>
+
+          <!-- Payment -->
+          <td>{{ order.payment_method | uppercase }}</td>
+
+          <!-- Status -->
+          <td>
+            <span
+              [ngClass]="{
+                'badge bg-secondary': order.status === 'pending',
+                'badge bg-info text-dark': order.status === 'preparing',
+                'badge bg-primary': order.status === 'ready',
+                'badge bg-success': order.status === 'delivered'
+              }"
+            >
+              {{ order.status | titlecase }}
+            </span>
+          </td>
+
+          <!-- Actions -->
+          <td>
+            <button
+              class="btn btn-sm btn-outline-secondary me-1"
+              (click)="updateStatus(order, 'preparing')"
+              [disabled]="order.status !== 'pending'"
+            >
+              Preparing
+            </button>
+
+            <button
+              class="btn btn-sm btn-outline-primary me-1"
+              (click)="updateStatus(order, 'ready')"
+              [disabled]="order.status !== 'preparing'"
+            >
+              Ready
+            </button>
+
+            <button
+              class="btn btn-sm btn-outline-success"
+              (click)="updateStatus(order, 'delivered')"
+              [disabled]="order.status !== 'ready'"
+            >
+              Delivered
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+

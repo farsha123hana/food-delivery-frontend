@@ -1,0 +1,53 @@
+.order-img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.219);
+  transition: transform 0.3s ease;
+}
+
+.order-img:hover {
+  transform: scale(1.05);
+}
+
+.feedback-box {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 8px 10px;
+  border-left: 4px solid #007bff;
+}
+
+.card {
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0);
+}
+
+@media (max-width: 768px) {
+  .order-img {
+    width: 70px;
+    height: 70px;
+  }
+}
+.avatar-circle {
+  width: 35px;
+  height: 35px;
+  background-color: #007bff;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+}
+.feedback-box {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 8px 12px;
+}

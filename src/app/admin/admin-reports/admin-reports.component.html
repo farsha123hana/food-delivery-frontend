@@ -1,0 +1,216 @@
+<div class="container mt-5">
+  <h2 class="text-center mb-4">📊 Admin Dashboard – Reports</h2>
+
+  <!-- Summary Cards -->
+  <div class="row g-4 text-center mb-4">
+    <div class="col-md-3 col-6">
+      <div class="card shadow-sm border-0 p-3 bg-primary text-white rounded-4">
+        <h5>Total Orders</h5>
+        <h2>{{ totalOrders }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+      <div class="card shadow-sm border-0 p-3 bg-success text-white rounded-4">
+        <h5>Total Sales</h5>
+        <h2>₹{{ totalSales | number:'1.0-2' }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+      <div class="card shadow-sm border-0 p-3 bg-warning text-dark rounded-4">
+        <h5>Preparing Orders</h5>
+        <h2>{{ statusCounts['preparing'] || 0 }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+      <div class="card shadow-sm border-0 p-3 bg-info text-dark rounded-4">
+        <h5>Ready Orders</h5>
+        <h2>{{ statusCounts['ready'] || 0 }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+      <div class="card shadow-sm border-0 p-3 bg-danger text-white rounded-4">
+        <h5>Pending Orders</h5>
+        <h2>{{ statusCounts['pending'] || 0 }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+      <div class="card shadow-sm border-0 p-3 bg-success text-white rounded-4">
+        <h5>Delivered Orders</h5>
+        <h2>{{ statusCounts['delivered'] || 0 }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buttons to toggle tables -->
+  <div class="text-center mb-4">
+    <button class="btn btn-outline-secondary m-1" (click)="toggleTable('pending')">🕓 Pending</button>
+    <button class="btn btn-outline-warning m-1" (click)="toggleTable('preparing')">👨‍🍳 Preparing</button>
+    <button class="btn btn-outline-info m-1" (click)="toggleTable('ready')">🍱 Ready</button>
+    <button class="btn btn-outline-success m-1" (click)="toggleTable('delivered')">✅ Delivered</button>
+    <button class="btn btn-outline-dark m-1" (click)="toggleTable('products')">📦 Top Products</button>
+    <button class="btn btn-outline-primary m-1" (click)="toggleTable('salesByDate')">📅 Daily Sales</button>
+  </div>
+
+  <!-- Pending Orders -->
+  <div *ngIf="visibleTable === 'pending'" class="card shadow-sm mb-4">
+    <div class="card-header bg-secondary text-white">
+      <h4 class="mb-0">🕓 Pending Orders</h4>
+    </div>
+    <div class="card-body table-responsive">
+      <table class="table table-bordered table-striped text-center align-middle">
+        <thead class="table-secondary">
+          <tr><th>ID</th><th>Customer</th><th>Date</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of pendingOrders">
+            <td>{{ order.id }}</td>
+            <td>{{ order.customer_name }}</td>
+            <td>{{ order.created_at | date:'medium' }}</td>
+            <td>₹{{ order.total_price }}</td>
+          </tr>
+          <tr *ngIf="!pendingOrders.length">
+            <td colspan="4"><em>No pending orders</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Preparing Orders -->
+  <div *ngIf="visibleTable === 'preparing'" class="card shadow-sm mb-4">
+    <div class="card-header bg-warning text-dark">
+      <h4 class="mb-0">👨‍🍳 Preparing Orders</h4>
+    </div>
+    <div class="card-body table-responsive">
+      <table class="table table-bordered table-striped text-center align-middle">
+        <thead class="table-warning">
+          <tr><th>ID</th><th>Customer</th><th>Date</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of preparingOrders">
+            <td>{{ order.id }}</td>
+            <td>{{ order.customer_name }}</td>
+            <td>{{ order.created_at | date:'medium' }}</td>
+            <td>₹{{ order.total_price }}</td>
+          </tr>
+          <tr *ngIf="!preparingOrders.length">
+            <td colspan="4"><em>No preparing orders</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Ready Orders -->
+  <div *ngIf="visibleTable === 'ready'" class="card shadow-sm mb-4">
+    <div class="card-header bg-info text-dark">
+      <h4 class="mb-0">🍱 Ready Orders</h4>
+    </div>
+    <div class="card-body table-responsive">
+      <table class="table table-bordered table-striped text-center align-middle">
+        <thead class="table-info">
+          <tr><th>ID</th><th>Customer</th><th>Date</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of readyOrders">
+            <td>{{ order.id }}</td>
+            <td>{{ order.customer_name }}</td>
+            <td>{{ order.created_at | date:'medium' }}</td>
+            <td>₹{{ order.total_price }}</td>
+          </tr>
+          <tr *ngIf="!readyOrders.length">
+            <td colspan="4"><em>No ready orders</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Delivered Orders -->
+  <div *ngIf="visibleTable === 'delivered'" class="card shadow-sm mb-4">
+    <div class="card-header bg-success text-white">
+      <h4 class="mb-0">✅ Delivered Orders – Sales Report</h4>
+    </div>
+    <div class="card-body table-responsive">
+      <table class="table table-bordered table-striped text-center align-middle">
+        <thead class="table-success">
+          <tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Total Amount</th><th>Payment</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of deliveredOrders">
+            <td>{{ order.id }}</td>
+            <td>{{ order.customer_name }}</td>
+            <td>{{ order.created_at | date:'medium' }}</td>
+            <td>₹{{ order.total_price }}</td>
+            <td>{{ order.payment_method | uppercase }}</td>
+          </tr>
+          <tr *ngIf="!deliveredOrders.length">
+            <td colspan="5"><em>No delivered orders found</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Daily Sales Report -->
+  <div *ngIf="visibleTable === 'salesByDate'" class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">📅 Daily Sales Report</h4>
+    </div>
+    <div class="card-body table-responsive">
+      <table class="table table-bordered table-striped text-center align-middle">
+        <thead class="table-primary">
+          <tr>
+            <th>Date</th>
+            <th>Total Orders</th>
+            <th>Total Sales (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let report of dailySales">
+            <td>{{ report.date }}</td>
+            <td>{{ report.totalOrders }}</td>
+            <td>₹{{ report.totalSales | number:'1.0-2' }}</td>
+          </tr>
+          <tr *ngIf="!dailySales.length">
+            <td colspan="3"><em>No sales data available</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Top Ordered Products -->
+  <div *ngIf="visibleTable === 'products'" class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white">
+      <h4 class="mb-0">📦 Most Ordered Products</h4>
+    </div>
+    <div class="card-body table-responsive">
+      <table class="table table-bordered table-striped text-center align-middle">
+        <thead class="table-dark">
+          <tr><th>Product ID</th><th>Product Name</th><th>Total Quantity Ordered</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of topProducts">
+            <td>{{ p.food_item }}</td>
+            <td>{{ p.food_item_name }}</td>
+            <td>{{ p.total_quantity }}</td>
+          </tr>
+          <tr *ngIf="!topProducts.length">
+            <td colspan="3"><em>No product data</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <div class="text-center mt-4">
+    <button class="btn btn-outline-secondary px-4 py-2 rounded-3" (click)="goBack()">← Back</button>
+  </div>
+</div>

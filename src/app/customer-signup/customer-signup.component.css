@@ -1,0 +1,18 @@
+.card {
+  border-radius: 1rem;
+}
+
+input.ng-invalid.ng-touched {
+  border-color: #dc3545;
+}
+
+button[disabled] {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0 15px;
+  }
+}

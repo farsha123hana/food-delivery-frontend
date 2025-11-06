@@ -1,0 +1,22 @@
+
+<div class="container text-center mt-5 pt-4">
+  <div class="card shadow-sm p-5 border-0 rounded-4">
+    <h2 class="text-success mb-3">🎉 Order Placed Successfully!</h2>
+
+    <p class="fs-5">Thank you, <strong>{{ orderData.name }}</strong>!</p>
+
+    <div class="my-3">
+      <p><strong>Order ID:</strong> {{ orderData.id }}</p>
+      <p><strong>Payment Method:</strong> {{ orderData.payment_method | uppercase }}</p>
+      <p><strong>Total Paid:</strong> ₹{{ orderData.total_price }}</p>
+    </div>
+
+    <p class="text-muted">Your food will be delivered within 30–45 minutes 🍔🍕</p>
+
+    <button class="btn btn-primary mt-3" (click)="goHome()">
+      Go to Home →
+    </button>
+  </div>
+</div>
+
+

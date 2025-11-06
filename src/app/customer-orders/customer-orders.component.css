@@ -1,0 +1,140 @@
+/* 🌐 Navbar */
+.navbar {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.navbar-brand {
+  color: #0d6efd !important;
+  font-weight: 700;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* 🔘 Buttons */
+.btn {
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: white;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-danger.btn-sm {
+  padding: 4px 10px;
+}
+
+/* 🛍️ Cart Badge */
+.badge {
+  font-size: 0.65rem;
+  padding: 0.4em 0.6em;
+  transform: translate(-50%, -50%);
+}
+
+/* 🍲 Food Cards */
+.card {
+  border-radius: 15px;
+  overflow: hidden;
+  background: #fff;
+  transition: all 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* 🖼️ Image */
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* ⚠️ Alerts */
+.alert {
+  max-width: 600px;
+  margin: 80px auto 0;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 992px) {
+  .navbar-brand {
+    font-size: 1.1rem;
+  }
+
+  .btn {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .card-text {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar .btn {
+    width: 100%;
+  }
+
+  .navbar-collapse {
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+
+  .card {
+    margin-bottom: 15px;
+  }
+
+  .container {
+    padding: 0 10px;
+  }
+}
+

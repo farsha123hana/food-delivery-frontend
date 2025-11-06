@@ -1,0 +1,113 @@
+<div class="container mt-5 pt-4">
+  <h2 class="text-center mb-4 fw-bold">🛒 Your Cart</h2>
+
+  <!-- Not Logged In -->
+  <div *ngIf="!isLoggedIn" class="alert alert-warning text-center rounded-pill shadow-sm">
+    Please login to view and place your order.
+  </div>
+
+  <!-- Logged In Section -->
+  <div *ngIf="isLoggedIn">
+
+    <div *ngIf="cartItems.length > 0; else emptyCart">
+
+      <!-- Cart Items -->
+      <div *ngFor="let item of cartItems; let i = index" class="card shadow-sm mb-3 border-0 rounded-4">
+        <div class="row g-0 align-items-center">
+          <div class="col-3 col-md-2 text-center p-2">
+            <img [src]="item.image_url" alt="{{ item.name }}" 
+                 class="img-fluid rounded shadow-sm" 
+                 style="width: 80px; height: 80px; object-fit: cover;">
+          </div>
+
+          <div class="col-9 col-md-10">
+            <div class="card-body py-2">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-1 fw-semibold">{{ item.name }}</h5>
+                <strong class="text-success">₹{{ item.price * item.quantity }}</strong>
+              </div>
+              <p class="text-muted small mb-2">{{ item.category }}</p>
+
+              <div class="d-flex align-items-center">
+                <button class="btn btn-outline-secondary btn-sm me-2" (click)="decreaseQty(i)">−</button>
+                <span>{{ item.quantity }}</span>
+                <button class="btn btn-outline-secondary btn-sm ms-2" (click)="increaseQty(i)">+</button>
+                <button class="btn btn-link text-danger ms-auto small" (click)="removeItem(i)">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delivery Form -->
+      <div class="card shadow-sm p-4 mt-4 border-0 rounded-4">
+        <h5 class="mb-3 fw-semibold">🏠 Delivery Details</h5>
+        <form [formGroup]="addressForm" novalidate>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" formControlName="name" class="form-control form-control-sm" placeholder="Enter your name">
+              <small *ngIf="addressForm.get('name')?.touched && addressForm.get('name')?.invalid" class="text-danger">Name is required</small>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" formControlName="email" class="form-control form-control-sm" placeholder="example@email.com">
+              <small *ngIf="addressForm.get('email')?.touched && addressForm.get('email')?.invalid" class="text-danger">Valid email required</small>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Phone</label>
+              <input type="tel" formControlName="phone" class="form-control form-control-sm" placeholder="10-digit phone number">
+              <small *ngIf="addressForm.get('phone')?.touched && addressForm.get('phone')?.invalid" class="text-danger">Valid phone number required</small>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">City</label>
+              <input type="text" formControlName="city" class="form-control form-control-sm" placeholder="Enter city">
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Pincode</label>
+              <input type="text" formControlName="pincode" class="form-control form-control-sm" placeholder="6-digit pincode">
+              <small *ngIf="addressForm.get('pincode')?.touched && addressForm.get('pincode')?.invalid" class="text-danger">Valid 6-digit pincode required</small>
+            </div>
+
+            <div class="col-md-12 mb-3">
+              <label class="form-label">Address</label>
+              <textarea rows="3" formControlName="address" class="form-control form-control-sm" placeholder="House no, street, area"></textarea>
+            </div>
+          </div>
+        </form>
+
+        <div *ngIf="showValidationMessage" class="alert alert-danger text-center mt-2 rounded-pill py-2">
+          ⚠️ Please fill all delivery details before proceeding.
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="card shadow-sm p-4 mt-4 border-0 rounded-4">
+        <h5 class="mb-3 fw-semibold">🧾 Order Summary</h5>
+        <div class="d-flex justify-content-between mb-2">
+          <strong>Total Items:</strong>
+          <span>{{ cartItems.length }}</span>
+        </div>
+        <div class="d-flex justify-content-between mb-3">
+          <strong>Total Amount:</strong>
+          <strong class="text-success">₹{{ totalAmount }}</strong>
+        </div>
+        <button class="btn btn-success w-100 py-2 fw-bold" (click)="proceedToCheckout()">
+          Proceed to Checkout →
+        </button>
+      </div>
+    </div>
+
+    <ng-template #emptyCart>
+      <div class="text-center text-muted mt-5">
+        <i class="bi bi-cart-x fs-1"></i>
+        <p class="mt-3">Your cart is empty.</p>
+        <a routerLink="/home" class="btn btn-primary rounded-pill px-4 py-2">Browse Food</a>
+      </div>
+    </ng-template>
+  </div>
+</div>

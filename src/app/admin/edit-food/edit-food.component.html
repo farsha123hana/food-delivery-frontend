@@ -1,0 +1,58 @@
+<div class="container mt-3">
+  <h2>Edit Food Item</h2>
+  <form [formGroup]="foodForm" (ngSubmit)="onSubmit()">
+
+    <!-- Name -->
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input formControlName="name" class="form-control" type="text">
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea formControlName="description" class="form-control" rows="3"></textarea>
+    </div>
+
+    <!-- Category -->
+    <div class="mb-3">
+      <label class="form-label">Category</label>
+      <select formControlName="category" class="form-select">
+        <option value="">-- Select Category --</option>
+        <option value="snacks">Snacks</option>
+        <option value="meals">Meals</option>
+        <option value="main course">Main Course</option>
+        <option value="desserts">Desserts</option>
+      </select>
+    </div>
+
+    <!-- Price -->
+    <div class="mb-3">
+      <label class="form-label">Price</label>
+      <input formControlName="price" class="form-control" type="number">
+    </div>
+
+    <!-- Available -->
+    <div class="mb-3 form-check">
+      <input formControlName="available" class="form-check-input" type="checkbox">
+      <label class="form-check-label">Available</label>
+    </div>
+
+    <!-- Image -->
+    <div class="mb-3">
+      <label class="form-label">Image</label>
+      <input type="file" class="form-control" (change)="onImageSelected($event)">
+      <img *ngIf="previewUrl" [src]="previewUrl" class="mt-2 img-fluid rounded" style="max-width:150px;">
+    </div>
+
+    <!-- Submit Button -->
+    <button class="btn btn-primary  " type="submit" [disabled]="foodForm.invalid">Update</button>
+
+    <!-- Back Button -->
+   <button type="button" class="btn btn-secondary  ms-2 " (click)="goBack()">
+  Back
+</button>
+
+    
+  </form>
+</div>

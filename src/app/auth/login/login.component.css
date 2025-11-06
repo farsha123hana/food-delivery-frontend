@@ -1,0 +1,26 @@
+body {
+  background-color: #f9fafb;
+}
+
+.card {
+  border: none;
+  background: #ffffff;
+}
+
+.btn-primary {
+  background-color: #ff5722;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #e64a19;
+}
+
+a {
+  color: #ff5722;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
